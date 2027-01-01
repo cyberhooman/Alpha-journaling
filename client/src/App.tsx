@@ -18,6 +18,7 @@ const AnalyticsDashboard = lazy(() =>
 const Calendar = lazy(() => import('./pages/Calendar'));
 const Import = lazy(() => import('./pages/Import'));
 const Settings = lazy(() => import('./pages/Settings'));
+const Bounty = lazy(() => import('./pages/Bounty'));
 const Strategies = lazy(() => import('./pages/Strategies'));
 const TradingTodoList = lazy(() => import('./pages/TradingTodoList'));
 
@@ -78,6 +79,7 @@ function App() {
           <Route path="strategies" element={<Suspense fallback={pageFallback}><Strategies /></Suspense>} />
           <Route path="checklist" element={<Suspense fallback={pageFallback}><TradingTodoList /></Suspense>} />
           <Route path="import" element={<Suspense fallback={pageFallback}><Import /></Suspense>} />
+          <Route path="bounty" element={<Suspense fallback={pageFallback}><Bounty /></Suspense>} />
           <Route path="settings" element={<Suspense fallback={pageFallback}><Settings /></Suspense>} />
         </Route>
       </Routes>

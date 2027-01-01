@@ -15,10 +15,11 @@ import {
   CheckSquare,
   CaretLeft,
   SignOut,
+  Bug,
 } from '@phosphor-icons/react';
 import { useAuthStore } from '../store/authStore';
 
-const navigation = [
+const baseNavigation = [
   { name: 'Dashboard', href: '/', icon: SquaresFour },
   { name: 'Trades', href: '/trades', icon: Notebook },
   { name: 'Strategies', href: '/strategies', icon: Target },
@@ -29,6 +30,9 @@ const navigation = [
   { name: 'Settings', href: '/settings', icon: Gear },
 ];
 
+// Only hides the link for everybody else, the server decides who gets the list.
+const OWNER_ID = 1;
+
 const SIDEBAR_COLLAPSED_KEY = 'sidebar-collapsed';
 const EXPANDED_W = 240;
 const COLLAPSED_W = 56;
@@ -37,6 +41,9 @@ const easeOutQuart = [0.25, 1, 0.5, 1] as const;
 
 export default function Layout() {
   const { user, logout } = useAuthStore();
+  const navigation = user?.id === OWNER_ID
+    ? [...baseNavigation, { name: 'Bounty', href: '/bounty', icon: Bug }]
+    : baseNavigation;
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isDesktop, setIsDesktop] = useState(() => window.innerWidth >= 1024);
   const [collapsed, setCollapsed] = useState(() => {
